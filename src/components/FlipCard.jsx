@@ -23,6 +23,38 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const snap = deg => Math.round(deg / 180) * 180;
 const isBack = deg => Math.abs(Math.round(deg / 180)) % 2 === 1;
 
+/**
+ * @param {{
+ *   front?: import('react').ReactNode,
+ *   back?: import('react').ReactNode,
+ *   flipped?: boolean,
+ *   defaultFlipped?: boolean,
+ *   onFlipChange?: (flipped: boolean) => void,
+ *   axis?: 'x' | 'y',
+ *   flipOnClick?: boolean,
+ *   draggable?: boolean,
+ *   dragDistance?: number,
+ *   tilt?: boolean,
+ *   tiltMax?: number,
+ *   glare?: boolean,
+ *   glareOpacity?: number,
+ *   hoverScale?: number,
+ *   perspective?: number,
+ *   stiffness?: number,
+ *   damping?: number,
+ *   width?: number,
+ *   height?: number,
+ *   radius?: number,
+ *   background?: string,
+ *   color?: string,
+ *   shadow?: boolean,
+ *   shadowColor?: string,
+ *   shadowOpacity?: number,
+ *   disabled?: boolean,
+ *   ariaLabel?: string,
+ *   className?: string
+ * }} props
+ */
 export default function FlipCard({
   front = null,
   back = null,

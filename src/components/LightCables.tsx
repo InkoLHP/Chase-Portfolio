@@ -54,7 +54,6 @@ export default function LightCables({
       }
       context.globalCompositeOperation = 'lighter'
       const n = Math.max(8, Math.min(40, count))
-      const centerX = width * 0.51
       const centerY = height * 0.51
       const span = Math.min(width, height) * 0.62
       const phase = clock * speed
