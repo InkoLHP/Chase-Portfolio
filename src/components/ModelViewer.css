@@ -1,0 +1,4 @@
+.model-viewer { position: relative; width: 100%; height: clamp(420px, 40vw, 530px); overflow: hidden; background: radial-gradient(ellipse at 50% 65%, #102c49 0%, #071321 66%); touch-action: pan-y; }
+.model-viewer::before { position: absolute; z-index: 1; inset: 0; content: ''; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 29px, rgba(74,121,217,.07) 30px), linear-gradient(90deg, transparent 49.8%, rgba(74,121,217,.12) 50%, transparent 50.2%); }
+.model-viewer canvas { display: block; }
+@media (prefers-reduced-motion: reduce) { .model-viewer { scroll-behavior: auto; } }
