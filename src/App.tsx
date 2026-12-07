@@ -6,6 +6,7 @@ import LightCables from './components/LightCables'
 import FlipCard from './components/FlipCard'
 import SplitFlapText from './components/SplitFlapText'
 import ModelViewer from './components/ModelViewer'
+import MusicHud from './components/MusicHud'
 
 const navItems = [
   { id: 'dossier', label: 'Dossiê', code: '01' },
@@ -101,6 +102,7 @@ function App() {
 
       <footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-mark">CH<span>.</span></span><span className="wordmark-caption">DOSSIÊ DE PISTA</span></a><span>CHASE HUDSON PEREZ</span><a href="#top" className="back-top">VOLTAR AO TOPO <MoveUpRight size={13} /></a></footer>
       <div className="side-index" aria-hidden="true"><span>CH-P</span><span className="side-line" /><span>LA / CFW</span></div>
+      <MusicHud />
     </main>
   )
 }

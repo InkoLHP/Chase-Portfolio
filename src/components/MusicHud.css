@@ -1,0 +1,14 @@
+.music-hud { position: fixed; z-index: 50; right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 13px; width: min(370px, calc(100vw - 32px)); padding: 11px 12px; border: 1px solid rgba(74,121,217,.45); border-radius: 4px; background: linear-gradient(110deg,rgba(1,35,64,.96),rgba(9,15,24,.96)); box-shadow: 0 12px 38px rgba(0,0,0,.42), 0 0 24px rgba(3,76,140,.13); color: #F2F2F2; backdrop-filter: blur(14px); }
+.music-hud audio { display: none; }
+.music-hud-art { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(74,121,217,.38); background: radial-gradient(circle at 50% 40%,#034C8C,#012340 72%); color: #8eb2f6; }
+.music-hud-track { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.music-hud-label,.music-hud-credit { color: #8da4c1; font: 6px var(--mono); letter-spacing: .1em; }
+.music-hud-track strong { overflow: hidden; color: #f2f2f2; font: 700 10px var(--mono); letter-spacing: .025em; text-overflow: ellipsis; white-space: nowrap; }
+.music-hud-track strong i { color: #4A79D9; font-style: normal; }
+.music-hud-credit { color: #647991; font-size: 5px; }
+.music-hud-wave { display: flex; width: 35px; height: 24px; align-items: center; justify-content: center; gap: 3px; }
+.music-hud-wave span { width: 2px; min-height: 3px; border-radius: 4px; background: #4A79D9; box-shadow: 0 0 7px rgba(74,121,217,.55); }
+.music-hud-toggle { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(74,121,217,.56); border-radius: 50%; background: #034C8C; color: white; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+.music-hud-toggle:hover { transform: scale(1.06); background: #4A79D9; }
+.music-hud-toggle:focus-visible { outline: 2px solid #F2F2F2; outline-offset: 3px; }
+@media (max-width: 480px) { .music-hud { right: 12px; bottom: max(12px,env(safe-area-inset-bottom)); width: min(340px,calc(100vw - 24px)); gap: 10px; padding: 9px 10px; }.music-hud-art,.music-hud-toggle { flex-basis: 33px; width: 33px; height: 33px; }.music-hud-track strong { font-size: 9px; }.music-hud-wave { width: 29px; } }
