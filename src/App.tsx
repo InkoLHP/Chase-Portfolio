@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, MapPin, Menu, MoveUpRight, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, MapPin, Menu, MoveUpRight, X } from 'lucide-react'
 import { character } from './data/characterData'
 import LightCables from './components/LightCables'
 import FlipCard from './components/FlipCard'
 import SplitFlapText from './components/SplitFlapText'
 import ModelViewer from './components/ModelViewer'
 import MusicHud from './components/MusicHud'
+import ImportantPeople from './components/ImportantPeople'
+import FirstVisitIntro from './components/FirstVisitIntro'
 
 const navItems = [
   { id: 'dossier', label: 'Dossiê', code: '01' },
@@ -23,6 +25,7 @@ function App() {
 
   return (
     <main>
+      <FirstVisitIntro />
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Chase Hudson, início"><span className="wordmark-mark">CH<span>.</span></span><span className="wordmark-caption">DOSSIÊ DE PISTA</span></a>
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Navegação principal">
@@ -97,7 +100,7 @@ function App() {
         <div className="section-heading"><span className="section-index">03 / ÓRBITA</span><span className="section-kicker">PESSOAS E ORGANIZAÇÕES DA HISTÓRIA</span></div>
         <div className="marquee-shell" aria-label={`Organizações e lugares: ${character.orbit.join(', ')}`}><motion.div className="marquee-track" animate={reduceMotion ? undefined : { x: ['0%', '-50%'] }} transition={{ duration: 30, ease: 'linear', repeat: Infinity }}>{[...character.orbit, ...character.orbit].map((name, i) => <span key={`${name}-${i}`}>{name}<i>✳</i></span>)}</motion.div></div>
         <div className="orbit-header"><h2>Quem segue<br /><i>ao lado?</i></h2><p>Aliados, família e a rivalidade que mudou a direção da história.</p></div>
-        <div className="relationship-grid">{character.relationships.map((person, i) => <article className={`relationship-card ${i === 0 ? 'featured-card' : ''}`} key={person.name}><div className="card-topline"><span>CONTATO / {String(i + 1).padStart(2, '0')}</span><ArrowUpRight size={15} /></div><div className="card-monogram">{person.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}</div><h3>{person.name}</h3><span className="card-role">{person.role}</span><p>{person.note}</p><div className="card-status"><span className="status-mark" />{person.status}</div></article>)}</div>
+        <ImportantPeople />
       </section>
 
       <footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-mark">CH<span>.</span></span><span className="wordmark-caption">DOSSIÊ DE PISTA</span></a><span>CHASE HUDSON PEREZ</span><a href="#top" className="back-top">VOLTAR AO TOPO <MoveUpRight size={13} /></a></footer>
