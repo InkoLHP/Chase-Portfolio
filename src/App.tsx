@@ -5,15 +5,16 @@ import { character } from './data/characterData'
 import LightCables from './components/LightCables'
 import FlipCard from './components/FlipCard'
 import SplitFlapText from './components/SplitFlapText'
-import ModelViewer from './components/ModelViewer'
 import MusicHud from './components/MusicHud'
 import ImportantPeople from './components/ImportantPeople'
 import FirstVisitIntro from './components/FirstVisitIntro'
+import Garage from './components/Garage'
 
 const navItems = [
   { id: 'dossier', label: 'Dossiê', code: '01' },
   { id: 'ficha', label: 'Ficha', code: '02' },
   { id: 'orbit', label: 'Órbita', code: '03' },
+  { id: 'garage', label: 'Garagem', code: '04' },
 ]
 
 function App() {
@@ -87,11 +88,6 @@ function App() {
               back={<div className="driver-card-back"><div className="driver-card-backline"><span>DOSSIÊ / PILOTO</span><span>1,88 M</span></div><h3>FICHA DO<br /><i>PILOTO</i></h3><div className="driver-card-facts"><div><span>ORIGEM</span><strong>Cienfuegos, Cuba<br />Los Angeles, EUA</strong></div><div><span>FORMAÇÃO</span><strong>Administração · Trench Extraction™</strong></div><div><span>ESPECIALIDADE</span><strong>Pilotagem sob pressão · mecânica autodidata</strong></div><div><span>PARCERIA</span><strong>Tony Davis · mecânico de confiança</strong></div><div><span>MARCAS</span><strong>Cicatriz na sobrancelha · fratura na perna esquerda</strong></div></div></div>}
             />
           </div>
-          <div className="ficha-car-wrap">
-            <div className="exhibit-heading"><span>02 / GARAGEM</span><span>MODELO 3D · R34</span></div>
-            <ModelViewer url="/assets/cars/brians-r34.glb" />
-            <div className="car-model-caption"><span>NISSAN SKYLINE GT-R / R34</span><span>ARRASTE PARA GIRAR</span></div>
-          </div>
           </div>
         </div>
       </section>
@@ -102,6 +98,8 @@ function App() {
         <div className="orbit-header"><h2>Quem segue<br /><i>ao lado?</i></h2><p>Aliados, família e a rivalidade que mudou a direção da história.</p></div>
         <ImportantPeople />
       </section>
+
+      <Garage />
 
       <footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-mark">CH<span>.</span></span><span className="wordmark-caption">DOSSIÊ DE PISTA</span></a><span>CHASE HUDSON PEREZ</span><a href="#top" className="back-top">VOLTAR AO TOPO <MoveUpRight size={13} /></a></footer>
       <div className="side-index" aria-hidden="true"><span>CH-P</span><span className="side-line" /><span>LA / CFW</span></div>
