@@ -1,0 +1,8 @@
+.fuzzy-text { position: relative; display: inline-block; color: #ff3948; text-shadow: 0 0 12px rgba(255,35,55,.5); font-weight: 800; letter-spacing: .13em; animation: fuzzy-flicker .14s steps(2,end) 5, fuzzy-jolt .2s steps(2,end) 3; }
+.fuzzy-text::before,.fuzzy-text::after { position: absolute; inset: 0; overflow: hidden; color: #ff3948; content: attr(data-text); }
+.fuzzy-text::before { left: 2px; text-shadow: -2px 0 #ff173d; clip-path: inset(0 0 55%); animation: fuzzy-slice .22s steps(2,end) 3; }
+.fuzzy-text::after { left: -2px; color: #ff7180; text-shadow: 2px 0 #8e1022; clip-path: inset(55% 0 0); animation: fuzzy-slice .18s steps(2,end) 3 reverse; }
+@keyframes fuzzy-flicker { 0%,100% { opacity: 1; } 35% { opacity: .25; } 70% { opacity: .78; } }
+@keyframes fuzzy-jolt { 0%,100% { translate: 0; } 25% { translate: -3px 1px; } 75% { translate: 3px -1px; } }
+@keyframes fuzzy-slice { 0%,100% { transform: translateX(0); } 30% { transform: translateX(4px); } 65% { transform: translateX(-3px); } }
+@media (prefers-reduced-motion: reduce) { .fuzzy-text,.fuzzy-text::before,.fuzzy-text::after { animation: none; } }

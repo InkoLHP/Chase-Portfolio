@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowDownRight, MapPin, Menu, MoveUpRight, X } from 'lucide-react'
 import { character } from './data/characterData'
@@ -9,6 +9,10 @@ import MusicHud from './components/MusicHud'
 import ImportantPeople from './components/ImportantPeople'
 import FirstVisitIntro from './components/FirstVisitIntro'
 import Garage from './components/Garage'
+import FolderFloat from './components/FolderFloat'
+import FuzzyText from './components/FuzzyText'
+
+const FICHA_PASSWORD = '1982'
 
 const navItems = [
   { id: 'dossier', label: 'Dossiê', code: '01' },
@@ -19,10 +23,25 @@ const navItems = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [sheetPassword, setSheetPassword] = useState('')
+  const [sheetUnlocked, setSheetUnlocked] = useState(false)
+  const [sheetPromptOpen, setSheetPromptOpen] = useState(false)
+  const [sheetError, setSheetError] = useState(false)
   const reduceMotion = useReducedMotion()
   const entrance = reduceMotion ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } }
 
   function closeMenu() { setMenuOpen(false) }
+
+  function unlockSheet(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (sheetPassword === FICHA_PASSWORD) {
+      setSheetUnlocked(true)
+      setSheetError(false)
+      return
+    }
+    setSheetError(true)
+    window.setTimeout(() => setSheetError(false), 1700)
+  }
 
   return (
     <main>
@@ -72,12 +91,12 @@ function App() {
       </section>
 
       <section id="ficha" className="section ficha-section">
-        <div className="section-heading"><span className="section-index">02 / FICHA</span><span className="section-kicker">FICHA DE PILOTO / VISUAL 3D</span></div>
+        <div className="section-heading"><span className="section-index">02 / FICHA</span><span className="section-kicker">ARQUIVO DO INVESTIGADOR</span></div>
         <div className="ficha-layout">
-          <div className="ficha-intro"><p className="overline">ARQUIVO DE PILOTO / CH-P</p><h2>Por trás<br />do <i>volante</i></h2><p>Um perfil de Chase em duas faces. Vire o card para consultar os fatos registrados no dossiê.</p><span className="ficha-hint">CLIQUE OU PRESSIONE ENTER PARA VIRAR</span></div>
+          <div className="ficha-intro"><p className="overline">ARQUIVO DE INVESTIGADOR / CH-P</p><h2>Por trás<br />do <i>volante</i></h2><p>O documento completo e o card de identidade de Chase, lado a lado. A ficha é exibida diretamente do Google Drive.</p><span className="ficha-hint">CLIQUE OU PRESSIONE ENTER PARA VIRAR O CARD</span></div>
           <div className="ficha-exhibits">
           <div className="ficha-card-wrap">
-            <div className="exhibit-heading"><span>01 / IDENTIDADE</span><span>FICHA DE PILOTO</span></div>
+            <div className="exhibit-heading"><span>01 / IDENTIDADE</span></div>
             <FlipCard
               ariaLabel="Ficha de Chase Hudson. Clique ou pressione Enter para virar."
               axis="y" flipOnClick draggable tilt tiltMax={9} glare glareOpacity={0.14}
@@ -85,8 +104,26 @@ function App() {
               width={320} height={320} radius={14} background="#012340" color="#F2F2F2"
               shadow shadowColor="#000000" shadowOpacity={0.48} className="chase-driver-flip"
               front={<div className="driver-card-front"><img src="/chase-character-template.png" alt="" /></div>}
-              back={<div className="driver-card-back"><div className="driver-card-backline"><span>DOSSIÊ / PILOTO</span><span>1,88 M</span></div><h3>FICHA DO<br /><i>PILOTO</i></h3><div className="driver-card-facts"><div><span>ORIGEM</span><strong>Cienfuegos, Cuba<br />Los Angeles, EUA</strong></div><div><span>FORMAÇÃO</span><strong>Administração · Trench Extraction™</strong></div><div><span>ESPECIALIDADE</span><strong>Pilotagem sob pressão · mecânica autodidata</strong></div><div><span>PARCERIA</span><strong>Tony Davis · mecânico de confiança</strong></div><div><span>MARCAS</span><strong>Cicatriz na sobrancelha · fratura na perna esquerda</strong></div></div></div>}
+              back={<div className="driver-card-back"><div className="driver-card-backline"><span>IDENTIDADE / INVESTIGADOR</span><span>CH-P</span></div><h3>CHASE<br /><i>HUDSON PEREZ</i></h3><div className="driver-card-facts"><div><span>IDADE</span><strong>{character.age} anos · {character.birthday}</strong></div><div><span>OCUPAÇÃO</span><strong>Administração · Trench Extraction™</strong></div><div><span>ORIGEM</span><strong>Cienfuegos, Cuba</strong></div><div><span>RESIDÊNCIA</span><strong>Los Angeles, Estados Unidos</strong></div><div><span>PERFIL</span><strong>Piloto · mecânico autodidata · parceiro de Tony</strong></div></div><p className="driver-card-note">Dados de identidade e biografia do investigador.</p></div>}
             />
+          </div>
+          <div className="ficha-pdf-wrap">
+            <div className="exhibit-heading"><span>02 / ARQUIVO RESTRITO</span></div>
+            {!sheetUnlocked ? (
+              <div className={`sheet-lock-screen${sheetError ? ' has-error' : ''}`}>
+                <FolderFloat label="ARQUIVO CH-P" sublabel="FICHA DE INVESTIGADOR · RESTRITO" item="SOLICITAR ACESSO" onSelect={() => setSheetPromptOpen(true)} />
+                {sheetPromptOpen && <form className="sheet-password-form" onSubmit={unlockSheet}>
+                  <label htmlFor="sheet-password">SENHA DE ACESSO</label>
+                  <div className="sheet-password-row"><input id="sheet-password" type="password" value={sheetPassword} onChange={event => setSheetPassword(event.target.value)} placeholder="••••" autoComplete="off" inputMode="numeric" aria-invalid={sheetError} /><button type="submit">DESBLOQUEAR <span>↗</span></button></div>
+                  {sheetError && <FuzzyText className="sheet-password-error">ACESSO NEGADO / SENHA INCORRETA</FuzzyText>}
+                  <p>O conteúdo será aberto nesta área após a validação.</p>
+                </form>}
+                {!sheetPromptOpen && !sheetError && <p className="sheet-lock-caption">ARQUIVO LACRADO · AUTORIZAÇÃO NECESSÁRIA</p>}
+              </div>
+            ) : <>
+              <div className="sheet-unlocked-bar"><span><i /> ACESSO AUTORIZADO</span><a href="https://drive.google.com/file/d/1VvtWeBX6FIelCtzk1IvPhsPuZmU_LqwY/view" target="_blank" rel="noreferrer">ABRIR NO DRIVE ↗</a></div>
+              <iframe className="ficha-pdf" src="https://drive.google.com/file/d/1VvtWeBX6FIelCtzk1IvPhsPuZmU_LqwY/preview" title="Ficha de Call of Cthulhu de Chase Hudson Perez" loading="lazy" allow="autoplay" />
+            </>}
           </div>
           </div>
         </div>
